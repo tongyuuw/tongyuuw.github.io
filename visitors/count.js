@@ -17,14 +17,19 @@
         break;
       } catch { /* Storage can be disabled in private windows. */ }
     }
+    let first = false;
     try {
-      const first = storage?.getItem(key) !== '1';
+      first = storage?.getItem(key) !== '1';
+      // Mark before sending so a quick navigation or a second tab cannot double-count.
+      if (first) storage?.setItem(key, '1');
       const response = await fetch('https://tongyuuw-visitors.pages.dev/visit', {
         method: 'POST', body: first ? '1' : '0', keepalive: true,
         credentials: 'omit', referrerPolicy: 'no-referrer'
       });
-      if (response.ok && first) storage?.setItem(key, '1');
-    } catch { /* Analytics must never interfere with the homepage. */ }
+      if (!response.ok && first) storage?.removeItem(key);
+    } catch {
+      try { if (first) storage?.removeItem(key); } catch { /* Storage unavailable. */ }
+    }
   };
   document.addEventListener('visibilitychange', visit);
   document.addEventListener('prerenderingchange', visit);

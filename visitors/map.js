@@ -66,7 +66,9 @@ function highlight(region) {
     dot.setAttribute('cx', x);
     dot.setAttribute('cy', y);
     dot.setAttribute('r', '5');
-    group.append(dot);
+    const target = dot.cloneNode();
+    target.classList.add('touch-target');
+    group.append(dot, target);
     svg.append(group);
   }
   group.addEventListener('pointermove', e => show(group, e));
