@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A map of visits to Tongyu Wang’s personal homepage, grouped by country or region.">
+  <meta name="referrer" content="no-referrer">
+  <title>Visitors around the world · Tongyu Wang</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="map.css">
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Visitors around the world</h1>
+      <p>Thank you for stopping by!</p>
+    </header>
+    <figure aria-labelledby="map-title" aria-describedby="hint">
+      <div class="counter">Total page views <strong id="views">—</strong></div>
+      <div class="canvas">
+        <svg viewBox="-4 -4 1408 561" id="atlas" role="group" aria-labelledby="map-title">
+          <title id="map-title">Homepage visitors by country or region</title>
+        </svg>
+        <div id="tooltip" role="tooltip" hidden></div>
+      </div>
+      <figcaption id="hint" aria-live="polite">Loading visitor counts…</figcaption>
+      <noscript>Enable JavaScript to view the interactive map.</noscript>
+    </figure>
+    <p class="note"><span id="since"></span>Approximate country and region locations ·
+      Map data from <a href="https://www.naturalearthdata.com/" rel="noreferrer">Natural Earth</a>
+    </p>
+    <footer>
+      <a href="../">← Tongyu Wang</a>
+      <span>Visitor counts are estimated by browser.</span>
+    </footer>
+  </main>
+</body>
+</html>
