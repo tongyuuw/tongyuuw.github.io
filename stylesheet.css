@@ -235,4 +235,10 @@ span.highlight {
   .name {
     font-size: 22px;
   }
+
+  .org-logo,
+  .org-logo.wide {
+    width: min(17vw, 96px);
+    height: min(17vw, 96px);
+  }
 }
